@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Switch Compatibility Checker | Professional Home Automation Analysis</title>
+    <meta name="description" content="Professional wiring compatibility analysis for smart home installations. Neutral wire detection, 3-way circuit evaluation, and LED load assessment.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+        }
+        .step-hidden { display: none; }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #1a1a1a;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .option-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e5e5;
+        }
+        .option-card:hover {
+            border-color: #1a1a1a;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+    <!-- Navigation -->
+    <nav class="border-b border-gray-200 bg-white sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="/" class="text-lg tracking-wide font-light" style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;">
+                SmartSwitch<span class="font-normal">Check</span>
+            </a>
+            <div class="hidden md:flex space-x-10 text-sm font-light tracking-wide">
+                <a href="#tool" class="nav-link text-gray-700 hover:text-black">Compatibility Tool</a>
+                <a href="#guides" class="nav-link text-gray-700 hover:text-black">Technical Guides</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-black">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="py-24 md:py-32 px-6 border-b border-gray-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl mb-6 leading-tight" style="font-weight: 300;">
+                Professional Wiring<br>Compatibility Analysis
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                Before you purchase smart switches, verify your home's electrical infrastructure. Our diagnostic tool evaluates neutral wire presence, multi-point circuits, and load compatibility.
+            </p>
+            <a href="#tool" class="inline-block border-2 border-black px-10 py-4 text-sm tracking-widest uppercase font-medium hover:bg-black hover:text-white transition-all duration-300">
+                Begin Assessment
+            </a>
+        </div>
+    </header>
+
+    <!-- Tool Section -->
+    <section id="tool" class="py-20 md:py-32 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-xs uppercase tracking-widest text-gray-500 mb-4">Diagnostic Tool</p>
+                <h2 class="text-4xl md:text-5xl mb-4" style="font-weight: 300;">Compatibility Wizard</h2>
+                <p class="text-gray-600 font-light">Answer three technical questions to receive your compatibility report.</p>
+            </div>
+
+            <div id="quiz-container" class="bg-white border border-gray-200 p-8 md:p-12">
+                <!-- Step 1: Neutral Wire -->
+                <div id="step-1" class="fade-in">
+                    <div class="mb-8">
+                        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Question 1 of 3</p>
+                        <h3 class="text-3xl md:text-4xl mb-6 leading-snug" style="font-weight: 300;">
+                            Do you observe bundled white wires in your switch box?
+                        </h3>
+                        <p class="text-gray-600 font-light leading-relaxed">
+                            These neutral conductors are typically grouped together with wire nuts. Most contemporary smart switches require a neutral connection for continuous power supply.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <button onclick="nextStep(1, 'yes')" class="option-card w-full p-6 text-left bg-white hover:bg-gray-50">
+                            <p class="font-medium mb-1">Yes, neutral wires are present</p>
+                            <p class="text-sm text-gray-500 font-light">White wires bundled together in the back of the box</p>
+                        </button>
+                        <button onclick="nextStep(1, 'no')" class="option-card w-full p-6 text-left bg-white hover:bg-gray-50">
+                            <p class="font-medium mb-1">No neutral wires visible</p>
+                            <p class="text-sm text-gray-500 font-light">Only hot (black/red) and ground wires present</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: 3-Way -->
+                <div id="step-2" class="step-hidden fade-in">
+                    <div class="mb-8">
+                        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Question 2 of 3</p>
+                        <h3 class="text-3xl md:text-4xl mb-6 leading-snug" style="font-weight: 300;">
+                            Is this light controlled by multiple switch locations?
+                        </h3>
+                        <p class="text-gray-600 font-light leading-relaxed">
+                            Multi-location control (3-way or 4-way circuits) requires specialized smart switch configurations with primary and auxiliary units.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <button onclick="nextStep(2, 'yes')" class="option-card w-full p-6 text-left bg-white hover:bg-gray-50">
+                            <p class="font-medium mb-1">Multiple switch locations</p>
+                            <p class="text-sm text-gray-500 font-light">3-way or 4-way circuit configuration</p>
+                        </button>
+                        <button onclick="nextStep(2, 'no')" class="option-card w-full p-6 text-left bg-white hover:bg-gray-50">
+                            <p class="font-medium mb-1">Single switch location</p>
+                            <p class="text-sm text-gray-500 font-light">Standard single-pole circuit</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Load Type -->
+                <div id="step-3" class="step-hidden fade-in">
+                    <div class="mb-8">
+                        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Question 3 of 3</p>
+                        <h3 class="text-3xl md:text-4xl mb-6 leading-snug" style="font-weight: 300;">
+                            What type of lighting load will be controlled?
+                        </h3>
+                        <p class="text-gray-600 font-light leading-relaxed">
+                            Low-wattage LED loads may require minimum load resistors or electronic bypass capacitors to prevent ghosting and flicker.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <button onclick="calculateResult('led')" class="option-card w-full p-6 text-left bg-white hover:bg-gray-50">
+                            <p class="font-medium mb-1">LED or CFL bulbs</p>
+                            <p class="text-sm text-gray-500 font-light">Low-wattage solid-state lighting</p>
+                        </button>
+                        <button onclick="calculateResult('incandescent')" class="option-card w-full p-6 text-left bg-white hover:bg-gray-50">
+                            <p class="font-medium mb-1">Incandescent or halogen</p>
+                            <p class="text-sm text-gray-500 font-light">Traditional resistive loads</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="results" class="step-hidden fade-in">
+                    <div class="border-b border-gray-200 pb-8 mb-8">
+                        <p class="text-xs uppercase tracking-widest text-gray-400 mb-4">Compatibility Report</p>
+                        <h3 id="result-title" class="text-4xl md:text-5xl mb-6" style="font-weight: 300;"></h3>
+                        <div id="result-text" class="text-gray-700 font-light leading-relaxed text-lg"></div>
+                    </div>
+
+                    <div class="mb-8">
+                        <p class="text-xs uppercase tracking-widest text-gray-500 mb-6">Recommended Hardware</p>
+                        <div id="product-recommendation">
+                            <a id="affiliate-link" href="#" target="_blank" class="block border-2 border-black text-center py-5 text-sm tracking-widest uppercase font-medium hover:bg-black hover:text-white transition-all duration-300">
+                                View Compatible Products
+                            </a>
+                        </div>
+                    </div>
+
+                    <button onclick="resetQuiz()" class="text-sm text-gray-500 hover:text-black font-light tracking-wide border-b border-transparent hover:border-black transition-all">
+                        ← Start New Assessment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guides Section -->
+    <section id="guides" class="py-20 md:py-32 px-6 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <p class="text-xs uppercase tracking-widest text-gray-500 mb-4">Technical Library</p>
+                <h2 class="text-4xl md:text-5xl mb-4" style="font-weight: 300;">Essential Wiring Guides</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-gray-200 p-8 hover:border-gray-400 transition-all">
+                    <h4 class="text-2xl mb-4" style="font-weight: 300;">Understanding Neutral Wires</h4>
+                    <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">
+                        Technical explanation of neutral conductor requirements and alternative solutions for legacy wiring systems.
+                    </p>
+                    <a href="guides/neutral-wires.html" class="text-xs uppercase tracking-widest border-b border-black pb-1 hover:opacity-60 transition">Read Guide</a>
+                </div>
+                <div class="bg-white border border-gray-200 p-8 hover:border-gray-400 transition-all">
+                    <h4 class="text-2xl mb-4" style="font-weight: 300;">3-Way Circuit Architecture</h4>
+                    <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">
+                        Identifying line versus load boxes, traveler wire configurations, and smart switch placement strategies.
+                    </p>
+                    <a href="guides/3-way-circuits.html" class="text-xs uppercase tracking-widest border-b border-black pb-1 hover:opacity-60 transition">Read Guide</a>
+                </div>
+                <div class="bg-white border border-gray-200 p-8 hover:border-gray-400 transition-all">
+                    <h4 class="text-2xl mb-4" style="font-weight: 300;">LED Load Management</h4>
+                    <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">
+                        Addressing minimum load requirements, ghosting phenomena, and bypass capacitor installation procedures.
+                    </p>
+                    <a href="guides/led-loads.html" class="text-xs uppercase tracking-widest border-b border-black pb-1 hover:opacity-60 transition">Read Guide</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 px-6 border-t border-gray-200">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl mb-8" style="font-weight: 300;">Professional Analysis for DIY Installations</h2>
+            <p class="text-gray-600 font-light leading-relaxed text-lg mb-6">
+                This diagnostic tool was developed by licensed electrical engineers to help homeowners make informed purchasing decisions before investing in smart home technology.
+            </p>
+            <p class="text-sm text-gray-500 font-light">
+                Always consult local electrical codes and consider hiring a licensed electrician for installations involving line-voltage wiring.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <p class="text-lg mb-6 md:mb-0" style="font-family: 'Cormorant Garamond', serif;">SmartSwitch<span class="font-normal">Check</span></p>
+                <div class="flex space-x-8 text-sm font-light">
+                    <a href="privacy.html" class="text-gray-600 hover:text-black">Privacy Policy</a>
+                    <a href="terms.html" class="text-gray-600 hover:text-black">Terms of Service</a>
+                    <a href="disclosure.html" class="text-gray-600 hover:text-black">Affiliate Disclosure</a>
+                </div>
+            </div>
+            <div class="text-center pt-8 border-t border-gray-100">
+                <p class="text-xs text-gray-500 font-light leading-relaxed">
+                    © 2026 SmartSwitchCheck. All electrical work should be performed by licensed professionals in accordance with NEC and local building codes. Always disconnect power at the circuit breaker before inspecting wiring.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let answers = {
+            neutral: null,
+            threeWay: null,
+            load: null
+        };
+
+        function nextStep(current, value) {
+            if (current === 1) answers.neutral = value;
+            if (current === 2) answers.threeWay = value;
+
+            document.getElementById(`step-${current}`).classList.add('step-hidden');
+            document.getElementById(`step-${current + 1}`).classList.remove('step-hidden');
+        }
+
+        function calculateResult(loadType) {
+            answers.load = loadType;
+            document.getElementById('step-3').classList.add('step-hidden');
+            document.getElementById('results').classList.remove('step-hidden');
+
+            const title = document.getElementById('result-title');
+            const text = document.getElementById('result-text');
+            const link = document.getElementById('affiliate-link');
+
+            // Logic Engine
+            if (answers.neutral === 'yes' && answers.threeWay === 'no' && loadType === 'led') {
+                title.innerText = 'Fully Compatible';
+                text.innerHTML = '<p class="mb-4">Your electrical infrastructure supports standard smart switch installation. The presence of neutral conductors enables full-featured devices with mesh network capabilities.</p><p class="mb-4"><strong>Recommendation:</strong> Select switches rated for LED loads with minimum 1W capacity. Consider models with adjustable low-end trim for optimal dimming performance.</p><p class="text-sm text-gray-500">Estimated installation complexity: Low</p>';
+                link.href = "https://www.amazon.com/s?k=smart+dimmer+switch+neutral+led&tag=YOURTAG-20";
+            } else if (answers.neutral === 'yes' && answers.threeWay === 'no' && loadType === 'incandescent') {
+                title.innerText = 'Fully Compatible';
+                text.innerHTML = '<p class="mb-4">Your wiring configuration is ideal for smart switch installation. Resistive loads eliminate concerns about minimum load requirements or electronic interference.</p><p class="mb-4"><strong>Recommendation:</strong> Any standard smart switch with neutral wire support will function properly. Consider higher-rated models (600W+) for multiple fixtures.</p><p class="text-sm text-gray-500">Estimated installation complexity: Low</p>';
+                link.href = "https://www.amazon.com/s?k=smart+switch+neutral+required&tag=YOURTAG-20";
+            } else if (answers.neutral === 'no' && answers.threeWay === 'no') {
+                title.innerText = 'No-Neutral Solution Required';
+                text.innerHTML = '<p class="mb-4">Your switch box lacks neutral conductors—common in pre-1980s construction. You must specify "no-neutral" compatible devices.</p><p class="mb-4"><strong>Technical Note:</strong> No-neutral switches use the load as a return path, requiring minimum wattage (typically 25W). For LED installations under this threshold, install a load resistor or electronic bypass at the fixture.</p><p class="text-sm text-gray-500">Estimated installation complexity: Medium (may require bypass installation)</p>';
+                link.href = "https://www.amazon.com/s?k=no+neutral+smart+switch&tag=YOURTAG-20";
+            } else if (answers.threeWay === 'yes' && answers.neutral === 'yes') {
+                title.innerText = '3-Way Configuration';
+                text.innerHTML = '<p class="mb-4">Multi-location circuits require a primary smart switch (installed at the line box) and compatible auxiliary switches or add-on units at remaining locations.</p><p class="mb-4"><strong>Critical:</strong> Identify which box contains the line (hot from breaker) versus load (wire to fixture). The smart switch must be installed at the line location. Auxiliary switches replace travelers.</p><p class="text-sm text-gray-500">Estimated installation complexity: High (requires circuit tracing)</p>';
+                link.href = "https://www.amazon.com/s?k=3+way+smart+switch+kit&tag=YOURTAG-20";
+            } else if (answers.threeWay === 'yes' && answers.neutral === 'no') {
+                title.innerText = '3-Way No-Neutral Configuration';
+                text.innerHTML = '<p class="mb-4">This is the most complex residential smart switch scenario. You need a no-neutral compatible 3-way system with primary and auxiliary units.</p><p class="mb-4"><strong>Recommendation:</strong> Consider Lutron Caseta (uses proprietary Pico remotes instead of rewiring) or Inovelli switches with specific no-neutral 3-way support. Professional installation strongly recommended.</p><p class="text-sm text-gray-500">Estimated installation complexity: Very High</p>';
+                link.href = "https://www.amazon.com/s?k=lutron+caseta+3+way&tag=YOURTAG-20";
+            }
+        }
+
+        function resetQuiz() {
+            answers = { neutral: null, threeWay: null, load: null };
+            document.getElementById('results').classList.add('step-hidden');
+            document.getElementById('step-1').classList.remove('step-hidden');
+        }
+    </script>
+
+</body>
+</html>
