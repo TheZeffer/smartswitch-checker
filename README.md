@@ -1,10 +1,18 @@
-# SmartSwitch Compatibility Checker
+# SmartSwitch Compatibility Checker - V2 (Lightwire Style)
 
-A professional static website for analyzing smart switch compatibility.
+Professional dark-themed static website for smart switch wiring analysis.
+
+## Design Features
+- Dark industrial theme with yellow accent (#FDB913)
+- Bold typography (Rajdhani + Roboto)
+- Full-screen hero sections with background images
+- High-contrast UI elements
+- Professional electrical/smart home photography
+- Stats bar, problem section, enhanced CTAs
 
 ## Folder Structure
 ```
-smartswitch-checker/
+smartswitch-checker-v2/
 ├── index.html              # Main page with compatibility tool
 ├── privacy.html            # Privacy policy
 ├── terms.html              # Terms of service
@@ -15,36 +23,36 @@ smartswitch-checker/
     └── led-loads.html      # Guide on LED compatibility
 ```
 
-## Deployment Instructions
+## Deployment to Netlify
 
-### Option 1: Netlify Drag & Drop
-1. Go to https://app.netlify.com/drop
-2. Drag the entire `smartswitch-checker` folder onto the page
-3. Your site will be live instantly with a random URL
-
-### Option 2: Git + Netlify (Recommended)
-1. Install Git: https://git-scm.com/downloads
-2. Open Terminal/Command Prompt in this folder
-3. Run these commands:
+### Update Your Existing Site
+1. Navigate to your existing `smartswitch-checker` folder
+2. Replace `index.html` with the new version
+3. Replace the `guides/` folder with the new versions
+4. Replace legal pages (privacy.html, terms.html, disclosure.html)
+5. Run:
    ```
-   git init
    git add .
-   git commit -m "Initial commit"
+   git commit -m "Redesign: Lightwire industrial style with images"
+   git push
    ```
-4. Create a GitHub repository at https://github.com/new
-5. Follow GitHub's instructions to push your code
-6. Go to https://app.netlify.com
-7. Click "Add new site" → "Import an existing project"
-8. Connect your GitHub account and select the repository
-9. Click "Deploy site"
+6. Netlify will auto-deploy in ~30 seconds
 
 ## Customization Checklist
 - [ ] Replace `YOURTAG-20` in index.html with your Amazon Associates tag
 - [ ] Update contact email in privacy.html
 - [ ] Add Google Analytics tracking code (optional)
-- [ ] Connect custom domain in Netlify settings
+- [ ] Consider replacing Unsplash images with your own (optional)
+
+## Image Sources
+All images are from Unsplash (free, no attribution required):
+- Hero: Smart home electrical panel
+- Guides: Electrical wiring, circuits, LED bulbs
+- About: Electrical panel close-up
 
 ## Tech Stack
 - Pure HTML/CSS/JavaScript (no build process)
 - Tailwind CSS (via CDN)
-- Google Fonts (Cormorant Garamond + Inter)
+- Google Fonts (Rajdhani + Roboto)
+- Font Awesome icons
+- Unsplash images
